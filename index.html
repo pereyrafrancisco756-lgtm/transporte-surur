@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANSPORTE SURUR | Flota Pesada y Logística - Monte Caseros, Corrientes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #070B12;
+            --bg-steel: #0D1624;
+            --bg-card: #121F33;
+            --bg-card-hover: #172740;
+            --primary-amber: #FF6B00;
+            --secondary-gold: #FFB800;
+            --neon-cyan: #00D2FF;
+            --text-main: #F8FAFC;
+            --text-dim: #94A3B8;
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-glow: rgba(255, 107, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Chakra Petch', sans-serif;
+            letter-spacing: 0.4px;
+        }
+
+        /* Fondo con grilla técnica */
+        .tech-grid-bg {
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(255, 107, 0, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(0, 210, 255, 0.08) 0%, transparent 40%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: linear-gradient(90deg, #04070C 0%, #0D1624 50%, #04070C 100%);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.55rem 1.5rem;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        .top-bar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #22C55E;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22C55E;
+            margin-right: 6px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(7, 11, 18, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0.95rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .logo-badge {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary-amber), var(--secondary-gold));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #070B12;
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.45);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+        }
+
+        .logo-name {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .logo-name span {
+            background: linear-gradient(90deg, var(--primary-amber), var(--secondary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-city {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #CBD5E1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: color 0.25s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-gold);
+        }
+
+        .btn-cta-nav {
+            background: linear-gradient(135deg, var(--primary-amber), #E04F00);
+            color: #FFFFFF !important;
+            padding: 0.65rem 1.3rem;
+            border-radius: 8px;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(255, 107, 0, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(255, 107, 0, 0.55);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            padding: 0.45rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 6.5rem 1.5rem 8.5rem;
+            background: 
+                linear-gradient(95deg, rgba(7, 11, 18, 0.96) 0%, rgba(7, 11, 18, 0.82) 52%, rgba(7, 11, 18, 0.45) 100%),
+                url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1900&q=85') center/cover no-repeat;
+            border-bottom: 2px solid rgba(255, 107, 0, 0.35);
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            max-width: 740px;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 107, 0, 0.14);
+            border: 1px solid rgba(255, 184, 0, 0.45);
+            color: var(--secondary-gold);
+            padding: 0.42rem 1rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 1.4rem;
+        }
+
+        .hero h1 {
+            font-size: 3.35rem;
+            line-height: 1.08;
+            text-transform: uppercase;
+            margin-bottom: 1.3rem;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(90deg, var(--primary-amber), var(--secondary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.12rem;
+            color: #CBD5E1;
+            margin-bottom: 2.3rem;
+            max-width: 640px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-glow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, var(--primary-amber), var(--secondary-gold));
+            color: #070B12;
+            padding: 1rem 1.9rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.98rem;
+            box-shadow: 0 0 25px rgba(255, 107, 0, 0.45);
+            transition: all 0.25s;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 35px rgba(255, 184, 0, 0.65);
+        }
+
+        .btn-dark-border {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(18, 31, 51, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: var(--text-main);
+            padding: 1rem 1.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.98rem;
+            backdrop-filter: blur(6px);
+            transition: all 0.25s;
+        }
+
+        .btn-dark-border:hover {
+            border-color: var(--secondary-gold);
+            color: var(--secondary-gold);
+        }
+
+        /* Métricas Destacadas */
+        .metrics-section {
+            max-width: 1280px;
+            margin: -3.8rem auto 0;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+        }
+
+        .metric-card {
+            background: linear-gradient(145deg, #152338, #0D1624);
+            border: 1px solid var(--border-subtle);
+            border-bottom: 3px solid var(--primary-amber);
+            border-radius: 12px;
+            padding: 1.6rem 1.2rem;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .metric-card:nth-child(2) { border-bottom-color: var(--secondary-gold); }
+        .metric-card:nth-child(3) { border-bottom-color: var(--neon-cyan); }
+        .metric-card:nth-child(4) { border-bottom-color: #22C55E; }
+
+        .metric-val {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 2.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: block;
+            line-height: 1.1;
+        }
+
+        .metric-lbl {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            font-weight: 600;
+            margin-top: 0.35rem;
+            display: block;
+        }
+
+        /* Secciones */
+        section {
+            padding: 5.5rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .sec-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .sec-tag {
+            display: inline-block;
+            font-family: 'Chakra Petch', sans-serif;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 2px;
+            color: var(--secondary-gold);
+            background: rgba(255, 184, 0, 0.1);
+            border: 1px solid rgba(255, 184, 0, 0.28);
+            padding: 0.3rem 0.9rem;
+            border-radius: 4px;
+            margin-bottom: 0.8rem;
+        }
+
+        .sec-header h2 {
+            font-size: 2.45rem;
+            text-transform: uppercase;
+            margin-bottom: 0.7rem;
+        }
+
+        .sec-header p {
+            color: var(--text-dim);
+            max-width: 650px;
+            margin: 0 auto;
+            font-size: 1.02rem;
+        }
+
+        /* Servicios */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .srv-card {
+            background: linear-gradient(160deg, var(--bg-card), #0B121E);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 2.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .srv-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-glow);
+            box-shadow: 0 14px 32px rgba(255, 107, 0, 0.12);
+        }
+
+        .srv-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            background: rgba(255, 107, 0, 0.14);
+            border: 1px solid rgba(255, 107, 0, 0.35);
+            color: var(--secondary-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.4rem;
+        }
+
+        .srv-card h3 {
+            font-size: 1.32rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+        }
+
+        .srv-card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        /* Flota de Camiones + Filtros */
+        .fleet-bg {
+            background-color: var(--bg-steel);
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.8rem;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            color: var(--text-dim);
+            border: 1px solid var(--border-subtle);
+            padding: 0.65rem 1.3rem;
+            border-radius: 8px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .filter-btn:hover {
+            color: var(--text-main);
+            border-color: rgba(255, 184, 0, 0.5);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-amber), var(--secondary-gold));
+            color: #070B12;
+            border-color: transparent;
+            box-shadow: 0 4px 18px rgba(255, 107, 0, 0.35);
+        }
+
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 2rem;
+        }
+
+        .truck-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .truck-card.hidden {
+            display: none;
+        }
+
+        .truck-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 184, 0, 0.55);
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+        }
+
+        .truck-media {
+            position: relative;
+            height: 225px;
+            overflow: hidden;
+            background: #080E17;
+        }
+
+        .truck-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .truck-card:hover .truck-media img {
+            transform: scale(1.07);
+        }
+
+        .truck-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(7, 11, 18, 0.88);
+            border: 1px solid rgba(255, 184, 0, 0.5);
+            color: var(--secondary-gold);
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .truck-tonnage {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: linear-gradient(90deg, var(--primary-amber), var(--secondary-gold));
+            color: #070B12;
+            padding: 0.28rem 0.75rem;
+            border-radius: 6px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .truck-body {
+            padding: 1.7rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .truck-body h3 {
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .truck-body p {
+            color: var(--text-dim);
+            font-size: 0.92rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .truck-meta {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.84rem;
+        }
+
+        .truck-meta div span {
+            display: block;
+            color: var(--text-dim);
+            font-size: 0.74rem;
+        }
+
+        .truck-meta div strong {
+            color: var(--text-main);
+        }
+
+        /* Cobertura */
+        .cov-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .cov-info h2 {
+            font-size: 2.25rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .cov-info p {
+            color: var(--text-dim);
+            margin-bottom: 1.1rem;
+        }
+
+        .route-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 1.4rem 0 1.8rem;
+        }
+
+        .route-pill {
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            color: var(--neon-cyan);
+            padding: 0.35rem 0.85rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .cov-features {
+            list-style: none;
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .cov-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: #E2E8F0;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .cov-features svg {
+            color: var(--secondary-gold);
+            flex-shrink: 0;
+        }
+
+        .map-frame {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 184, 0, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
+            height: 410px;
+        }
+
+        .map-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: invert(90%) hue-rotate(180deg) contrast(95%);
+        }
+
+        /* Contacto */
+        .contact-bg {
+            background-color: var(--bg-steel);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .contact-box {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .contact-left {
+            background: linear-gradient(165deg, #192A45 0%, #0A111D 100%);
+            padding: 3rem 2.4rem;
+            border-right: 1px solid var(--border-subtle);
+        }
+
+        .contact-left h3 {
+            font-size: 1.7rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary-gold);
+        }
+
+        .contact-left > p {
+            color: var(--text-dim);
+            font-size: 0.94rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .c-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .c-item small {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.74rem;
+            letter-spacing: 1px;
+            color: var(--primary-amber);
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .c-item span {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .contact-right {
+            padding: 3rem;
+        }
+
+        .contact-right h4 {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1.45rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .f-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.1rem;
+        }
+
+        .f-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .f-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #CBD5E1;
+            margin-bottom: 0.45rem;
+        }
+
+        .f-group input,
+        .f-group select,
+        .f-group textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: #09101B;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.25s;
+        }
+
+        .f-group input:focus,
+        .f-group select:focus,
+        .f-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-gold);
+        }
+
+        .btn-send {
+            width: 100%;
+            padding: 1.05rem;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary-amber), var(--secondary-gold));
+            color: #070B12;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            box-shadow: 0 6px 24px rgba(255, 107, 0, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 184, 0, 0.55);
+        }
+
+        /* Footer */
+        footer {
+            background: #04070C;
+            border-top: 1px solid var(--border-subtle);
+            padding: 3rem 1.5rem 2rem;
+            color: var(--text-dim);
+            font-size: 0.88rem;
+        }
+
+        .foot-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .foot-inner strong {
+            color: var(--secondary-gold);
+        }
+
+        /* WhatsApp Flotante */
+        .wa-float {
+            position: fixed;
+            bottom: 26px;
+            right: 26px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #25D366;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+            text-decoration: none;
+            z-index: 1000;
+            transition: transform 0.25s;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .cov-grid,
+            .contact-box {
+                grid-template-columns: 1fr;
+            }
+            .contact-left {
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar { display: none; }
+            .menu-toggle { display: block; }
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #070B12;
+                border-bottom: 1px solid var(--border-subtle);
+                padding: 1.5rem;
+            }
+            nav.open { display: block; }
+            nav ul {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.1rem;
+            }
+            .hero { padding: 5rem 1.5rem 6.5rem; }
+            .hero h1 { font-size: 2.3rem; }
+            .fleet-grid { grid-template-columns: 1fr; }
+            .f-row { grid-template-columns: 1fr; }
+            .contact-right { padding: 2rem 1.4rem; }
+        }
+    </style>
+</head>
+<body class="tech-grid-bg">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <span><span class="live-dot"></span> OPERACIONES ACTIVAS — MONTE CASEROS, CORRIENTES</span>
+            <span>RUTAS: CORRIENTES · LITORAL · CÓRDOBA · BUENOS AIRES</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-badge">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">TRANSPORTE <span>SURUR</span></span>
+                    <span class="logo-city">Monte Caseros · Ctes.</span>
+                </div>
+            </a>
+
+            <button class="menu-toggle" id="menuBtn" aria-label="Menú">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+
+            <nav id="navMenu">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#flota">Flota (6 Unidades)</a></li>
+                    <li><a href="#cobertura">Cobertura</a></li>
+                    <li><a href="#contacto" class="btn-cta-nav">Cotizar Carga</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-pill">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Potencia en Ruta · Logística de Precisión
+                </div>
+                <h1>Movemos la carga de <span class="highlight">Monte Caseros</span> a todo el país</h1>
+                <p>Transporte terrestre de cargas generales, flota pesada y logística comercial con respuesta rápida, unidades habilitadas y seguimiento constante en cada kilómetro.</p>
+                <div class="hero-actions">
+                    <a href="#contacto" class="btn-glow">
+                        Solicitar Cotización
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                    <a href="#flota" class="btn-dark-border">Ver Toda la Flota</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Métricas -->
+    <div class="metrics-section">
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <span class="metric-val">6+</span>
+                <span class="metric-lbl">Configuraciones de Flota</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-val">30 TN</span>
+                <span class="metric-lbl">Capacidad en Carga Pesada</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-val">24/7</span>
+                <span class="metric-lbl">Monitoreo y Soporte en Ruta</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-val">100%</span>
+                <span class="metric-lbl">Cobertura y Seguro de Carga</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Servicios -->
+    <section id="servicios">
+        <div class="container">
+            <div class="sec-header">
+                <span class="sec-tag">Operativa Integral</span>
+                <h2>Servicios a la Altura de tu Carga</h2>
+                <p>Adaptamos nuestras unidades y cronogramas a las necesidades reales de comercios, industrias y productores.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="srv-card">
+                    <div class="srv-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    </div>
+                    <h3>Carga Completa y Paletizada</h3>
+                    <p>Traslado directo y seguro de mercadería paletizada, insumos industriales, acopios y mercadería general sin transbordos innecesarios.</p>
+                </div>
+
+                <div class="srv-card">
+                    <div class="srv-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <h3>Corredores Litoral y Centro</h3>
+                    <p>Viajes frecuentes conectando Monte Caseros con Corrientes, Entre Ríos, Santa Fe, Córdoba y el Área Metropolitana de Buenos Aires.</p>
+                </div>
+
+                <div class="srv-card">
+                    <div class="srv-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Logística Empresarial Dedicada</h3>
+                    <p>Soluciones recurrentes para abastecimiento de depósitos, distribuidoras y empresas que exigen puntualidad y respaldo documental.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flota de Camiones -->
+    <section id="flota" class="fleet-bg">
+        <div class="container">
+            <div class="sec-header">
+                <span class="sec-tag">Parque Automotor</span>
+                <h2>Nuestra Flota de Camiones</h2>
+                <p>Unidades preparadas para distintos tipos de carga y caminos. Filtrá por categoría para ver las especificaciones de cada unidad.</p>
+            </div>
+
+            <!-- Botones de Filtro -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">Todas las Unidades (6)</button>
+                <button class="filter-btn" data-filter="pesado">Carga Pesada / Larga Distancia</button>
+                <button class="filter-btn" data-filter="media">Media Distancia y Distribución</button>
+            </div>
+
+            <div class="fleet-grid">
+                <!-- Camión 1 -->
+                <div class="truck-card" data-category="pesado">
+                    <div class="truck-media">
+                        <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80" alt="Tractor con Semirremolque Sider">
+                        <span class="truck-tag">Larga Distancia</span>
+                        <span class="truck-tonnage">Hasta 30 TN</span>
+                    </div>
+                    <div class="truck-body">
+                        <h3>Semirremolque Sider / Cortina</h3>
+                        <p>Carga y descarga lateral ágil con cortinas reforzadas. Ideal para mercadería paletizada, bebidas, insumos y envíos de gran volumen.</p>
+                        <div class="truck-meta">
+                            <div><span>Capacidad</span><strong>28 - 30 Pallets</strong></div>
+                            <div><span>Uso Ideal</span><strong>Rutas Nacionales</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Camión 2 -->
+                <div class="truck-card" data-category="pesado">
+                    <div class="truck-media">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Camión Chasis con Acoplado">
+                        <span class="truck-tag">Alta Capacidad</span>
+                        <span class="truck-tonnage">Hasta 26 TN</span>
+                    </div>
+                    <div class="truck-body">
+                        <h3>Chasis con Acoplado Baranda</h3>
+                        <p>Conjunto versátil de gran porte, excelente para cargas combinadas, materiales de construcción, bolsas y entregas en múltiples destinos.</p>
+                        <div class="truck-meta">
+                            <div><span>Configuración</span><strong>Chasis + Acoplado</strong></div>
+                            <div><span>Uso Ideal</span><strong>Cargas Mixtas</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Camión 3 -->
+                <div class="truck-card" data-category="pesado">
+                    <div class="truck-media">
+                        <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80" alt="Camión Semirremolque Carga Seca">
+                        <span class="truck-tag">Ruta Nacional</span>
+                        <span class="truck-tonnage">Hasta 28 TN</span>
+                    </div>
+                    <div class="truck-body">
+                        <h3>Semirremolque Carga General</h3>
+                        <p>Unidad de largo alcance diseñada para viajes de larga distancia con estabilidad, potencia y protección total frente a las inclemencias del clima.</p>
+                        <div class="truck-meta">
+                            <div><span>Seguridad</span><strong>GPS + Precinto</strong></div>
+                            <div><span>Uso Ideal</span><strong>Corredor NEA - GBA</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Camión 4 -->
+                <div class="truck-card" data-category="media">
+                    <div class="truck-media">
+                        <img src="https://images.unsplash.com/photo-1616432043562-3671ea2e5242?auto=format&fit=crop&w=900&q=80" alt="Camión Furgón Paquetero">
+                        <span class="truck-tag">Distribución</span>
+                        <span class="truck-tonnage">Hasta 10 TN</span>
+                    </div>
+                    <div class="truck-body">
+                        <h3>Camión Furgón Paquetero</h3>
+                        <p>Caja cerrada de alta seguridad para mercadería frágil, cajas, electrodomésticos y distribución rápida en ciudades y localidades vecinas.</p>
+                        <div class="truck-meta">
+                            <div><span>Carrocería</span><strong>Furgón Cerrado</strong></div>
+                            <div><span>Uso Ideal</span><strong>Comercios y Locales</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Camión 5 -->
+                <div class="truck-card" data-category="media">
+                    <div class="truck-media">
+                        <img src="https://images.unsplash.com/photo-1591768793355-74d04bb6608f?auto=format&fit=crop&w=900&q=80" alt="Camión de Reparto Regional">
+                        <span class="truck-tag">Regional</span>
+                        <span class="truck-tonnage">Hasta 6 TN</span>
+                    </div>
+                    <div class="truck-body">
+                        <h3>Camión Frontal de Reparto</h3>
+                        <p>Ágil en accesos urbanos y depósitos de menor espacio, perfecto para entregas programadas, reposición y logística regional.</p>
+                        <div class="truck-meta">
+                            <div><span>Movilidad</span><strong>Alta Maniobrabilidad</strong></div>
+                            <div><span>Uso Ideal</span><strong>Reparto Regional</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Camión 6 -->
+                <div class="truck-card" data-category="pesado">
+                    <div class="truck-media">
+                        <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=900&q=80" alt="Unidad Logística Contenedor / Pesado">
+                        <span class="truck-tag">Carga Industrial</span>
+                        <span class="truck-tonnage">Hasta 30 TN</span>
+                    </div>
+                    <div class="truck-body">
+                        <h3>Unidad Logística de Gran Porte</h3>
+                        <p>Preparada para operaciones exigentes, traslados industriales y logística de alto rendimiento desde el sur de Corrientes.</p>
+                        <div class="truck-meta">
+                            <div><span>Rendimiento</span><strong>Operación Continua</strong></div>
+                            <div><span>Uso Ideal</span><strong>Industria y Agro</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cobertura -->
+    <section id="cobertura">
+        <div class="container">
+            <div class="cov-grid">
+                <div class="cov-info">
+                    <span class="sec-tag">Base en Monte Caseros</span>
+                    <h2>Conectividad Estratégica en el Litoral</h2>
+                    <p>Desde <strong>Monte Caseros, Corrientes</strong>, operamos con salida rápida hacia los principales ejes viales del país, acercando a las empresas locales a los centros de consumo y producción.</p>
+
+                    <div class="route-pills">
+                        <span class="route-pill">RN 14 · Eje del Mercosur</span>
+                        <span class="route-pill">Monte Caseros &rarr; Buenos Aires</span>
+                        <span class="route-pill">Corrientes y Nordeste</span>
+                        <span class="route-pill">Santa Fe y Córdoba</span>
+                    </div>
+
+                    <ul class="cov-features">
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                            Unidades revisadas y habilitaciones al día
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                            Trato directo con la administración y tráfico
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                            Cotizaciones claras y rápidas por WhatsApp
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="map-frame">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27456.67879248863!2d-57.6534114!3d-30.2520286!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95acd6303d8b893b%3A0x6a0a09e04b792e80!2sMonte%20Caseros%2C%20Corrientes!5e0!3m2!1ses-419!2sar!4v1700000000000!5m2!1ses-419!2sar" 
+                        allowfullscreen="" 
+                        loading="lazy"
+                        title="Mapa Monte Caseros Corrientes">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contact-bg">
+        <div class="container">
+            <div class="sec-header">
+                <span class="sec-tag">Respuesta Inmediata</span>
+                <h2>Cotizá tu Viaje con Transporte Surur</h2>
+                <p>Completá los datos del envío y se generará tu consulta lista para enviar por WhatsApp.</p>
+            </div>
+
+            <div class="contact-box">
+                <div class="contact-left">
+                    <h3>Base Operativa</h3>
+                    <p>Coordinamos cargas desde Monte Caseros hacia todo el país.</p>
+
+                    <div class="c-item">
+                        <small>Ubicación</small>
+                        <span>Monte Caseros, Corrientes, Argentina</span>
+                    </div>
+
+                    <div class="c-item">
+                        <small>WhatsApp Comercial</small>
+                        <span>+54 9 3775 00-0000</span>
+                    </div>
+
+                    <div class="c-item">
+                        <small>Correo Electrónico</small>
+                        <span>contacto@transportesurur.com.ar</span>
+                    </div>
+
+                    <div class="c-item">
+                        <small>Horarios</small>
+                        <span>Lunes a Sábado · 08:00 a 18:00 hs</span>
+                    </div>
+                </div>
+
+                <div class="contact-right">
+                    <h4>Formulario de Cotización</h4>
+                    <form id="cotizarForm">
+                        <div class="f-row">
+                            <div class="f-group">
+                                <label for="cliente">Nombre o Empresa</label>
+                                <input type="text" id="cliente" placeholder="Ej: Comercial del Sur" required>
+                            </div>
+                            <div class="f-group">
+                                <label for="camion">Unidad de Interés</label>
+                                <select id="camion">
+                                    <option value="Semirremolque Sider (hasta 30 TN)">Semirremolque Sider (hasta 30 TN)</option>
+                                    <option value="Chasis con Acoplado (hasta 26 TN)">Chasis con Acoplado (hasta 26 TN)</option>
+                                    <option value="Semirremolque Carga General (hasta 28 TN)">Semirremolque Carga General (hasta 28 TN)</option>
+                                    <option value="Camión Furgón Paquetero (hasta 10 TN)">Camión Furgón Paquetero (hasta 10 TN)</option>
+                                    <option value="Camión Frontal de Reparto (hasta 6 TN)">Camión Frontal de Reparto (hasta 6 TN)</option>
+                                    <option value="A definir según carga">A definir según carga</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="f-row">
+                            <div class="f-group">
+                                <label for="origen">Origen</label>
+                                <input type="text" id="origen" value="Monte Caseros, Corrientes" required>
+                            </div>
+                            <div class="f-group">
+                                <label for="destino">Destino</label>
+                                <input type="text" id="destino" placeholder="Ej: Buenos Aires / Rosario" required>
+                            </div>
+                        </div>
+
+                        <div class="f-group">
+                            <label for="detalle">Detalle de Carga y Peso Estimado</label>
+                            <textarea id="detalle" rows="3" placeholder="Ej: Mercadería paletizada, peso aproximado, fecha estimada..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-send">Enviar Cotización por WhatsApp</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="foot-inner">
+            <div><strong>TRANSPORTE SURUR</strong> — Monte Caseros, Corrientes, Argentina.</div>
+            <div>© 2026 Todos los derechos reservados.</div>
+        </div>
+    </footer>
+
+    <!-- Botón WhatsApp -->
+    <a href="https://wa.me/5493775000000?text=Hola%20Transporte%20Surur,%20quiero%20cotizar%20un%20transporte." class="wa-float" target="_blank" aria-label="WhatsApp">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    </a>
+
+    <script>
+        // Menú móvil
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.getElementById('navMenu');
+        menuBtn.addEventListener('click', () => navMenu.classList.toggle('open'));
+        document.querySelectorAll('#navMenu a').forEach(a => {
+            a.addEventListener('click', () => navMenu.classList.remove('open'));
+        });
+
+        // Filtro de Flota
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const truckCards = document.querySelectorAll('.truck-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+                truckCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Envío a WhatsApp
+        document.getElementById('cotizarForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // REEMPLAZAR POR EL WHATSAPP REAL DE TRANSPORTE SURUR (549 + 3775 + número sin 15)
+            const telefono = "5493775000000";
+
+            const cliente = document.getElementById('cliente').value;
+            const camion = document.getElementById('camion').value;
+            const origen = document.getElementById('origen').value;
+            const destino = document.getElementById('destino').value;
+            const detalle = document.getElementById('detalle').value;
+
+            const texto = `Hola *Transporte Surur*, quiero solicitar una cotización:%0A%0A` +
+                          `*Cliente/Empresa:* ${encodeURIComponent(cliente)}%0A` +
+                          `*Unidad:* ${encodeURIComponent(camion)}%0A` +
+                          `*Origen:* ${encodeURIComponent(origen)}%0A` +
+                          `*Destino:* ${encodeURIComponent(destino)}%0A` +
+                          `*Detalle:* ${encodeURIComponent(detalle)}`;
+
+            window.open(`https://wa.me/${telefono}?text=${texto}`, '_blank');
+        });
+    </script>
+</body>
+</html>
